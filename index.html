@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kelso Advocacy — Ensuring Educational Rights</title>
+  <!-- Tailwind via CDN (no build needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Kelso Advocacy helps Detroit families navigate IEPs, 504 plans, and school processes—so students receive the education they deserve.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .ring-subtle { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-50 text-neutral-900">
+  <div id="root"></div>
+
+  <!-- React + ReactDOM + Babel Standalone so JSX runs in-browser -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    // --------- Simple Icons (Emoji-based for zero-deps demo) ----------
+    const Icon = ({ label, children }) => (
+      <span title={label} aria-label={label} className="inline-flex items-center justify-center w-6 h-6 text-lg"> {children} </span>
+    );
+
+    const navLinks = [
+      { href: "#mission", label: "Mission" },
+      { href: "#services", label: "Services" },
+      { href: "#impact", label: "Impact" },
+      { href: "#support", label: "Support" },
+      { href: "#contact", label: "Contact" },
+    ];
+
+    const Stat = ({ value, label }) => (
+      <div className="text-center">
+        <div className="text-3xl md:text-4xl font-extrabold tracking-tight">{value}</div>
+        <div className="text-sm opacity-80 mt-1">{label}</div>
+      </div>
+    );
+
+    const Card = ({ title, children }) => (
+      <div className="rounded-2xl p-6 bg-white/90 shadow-sm ring-subtle">
+        <h3 className="text-lg font-semibold mb-2">{title}</h3>
+        <p className="text-sm leading-relaxed opacity-90">{children}</p>
+      </div>
+    );
+
+    function App(){
+      return (
+        <div>
+          {/* Header */}
+          <header className="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-black/5">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="h-16 flex items-center justify-between">
+                <a href="#home" className="inline-flex items-center gap-3 group">
+                  <div className="relative">
+                    <div className="absolute inset-0 rounded-xl bg-emerald-600/20 blur" />
+                    <div className="relative rounded-xl bg-emerald-700 text-white px-2 py-1 font-bold text-sm">KA</div>
+                  </div>
+                  <div className="leading-tight">
+                    <div className="font-extrabold tracking-tight">Kelso Advocacy</div>
+                    <div className="text-xs opacity-70">Ensuring Educational Rights</div>
+                  </div>
+                </a>
+
+                <nav className="hidden md:flex items-center gap-6">
+                  {navLinks.map((l) => (
+                    <a key={l.href} href={l.href} className="text-sm font-medium hover:text-emerald-700">
+                      {l.label}
+                    </a>
+                  ))}
+                  <a href="#support" className="inline-flex items-center gap-2 rounded-full bg-emerald-700 text-white px-4 py-2 text-sm font-semibold shadow hover:bg-emerald-800">
+                    Donate <span>→</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </header>
+
+          {/* Hero */}
+          <section id="home" className="relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-amber-50 to-white" />
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+              <div className="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                  <span className="inline-flex items-center gap-2 text-emerald-800 bg-emerald-100 rounded-full px-3 py-1 text-xs font-semibold">
+                    <Icon label="book">📘</Icon> Advocacy • Detroit, MI
+                  </span>
+                  <h1 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">
+                    Championing <span className="text-emerald-700">Educational Rights</span> for Every Student
+                  </h1>
+                  <p className="mt-4 text-base md:text-lg opacity-90 max-w-prose">
+                    We guide families through IEPs, 504 plans, and school processes—so students with disabilities and unique needs receive the education they deserve.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href="#support" className="rounded-xl bg-emerald-700 text-white px-5 py-3 font-semibold shadow hover:bg-emerald-800">Donate Now</a>
+                    <a href="#services" className="rounded-xl bg-white ring-subtle px-5 py-3 font-semibold hover:shadow">See Services</a>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="relative">
+                    <div className="absolute -inset-4 bg-amber-200/40 rounded-3xl blur" />
+                    <img alt="Parent advocate supporting student at school table"
+                      src="https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1600&auto=format&fit=crop"
+                      className="relative rounded-3xl w-full object-cover shadow-xl ring-subtle" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Mission */}
+          <section id="mission" className="py-16 md:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="grid md:grid-cols-2 gap-10 items-start">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Our Mission</h2>
+                  <p className="mt-4 leading-relaxed opacity-90">
+                    Kelso Advocacy ensures students and parents understand their rights and have a strong, knowledgeable voice in school meetings. We provide free or low-cost advocacy, training, and resources—so families don’t have to navigate the system alone.
+                  </p>
+                  <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <li className="flex items-start gap-2">🤝 Family-centered, trauma-informed approach</li>
+                    <li className="flex items-start gap-2">🎓 Education law & rights literacy</li>
+                    <li className="flex items-start gap-2">👥 Community workshops & parent training</li>
+                    <li className="flex items-start gap-2">⚖️ Equity for students with disabilities</li>
+                  </ul>
+                </div>
+                <div className="grid grid-cols-3 gap-6 bg-white/70 rounded-2xl p-6 shadow-sm ring-subtle">
+                  <Stat value="300+" label="Families supported" />
+                  <Stat value="95%" label="IEP goals improved" />
+                  <Stat value="40+" label="Workshops delivered" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Services */}
+          <section id="services" className="py-16 md:py-20 bg-gradient-to-b from-white to-emerald-50/40">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center">What We Do</h2>
+              <p className="mt-3 text-center opacity-80 max-w-2xl mx-auto">Flexible support to meet each family where they are. Sliding-scale options available.</p>
+              <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card title="Parent & Student Advocacy">
+                  One-on-one case support, school meeting prep, and representation alongside families.
+                </Card>
+                <Card title="IEP / 504 Plan Guidance">
+                  Review evaluations, translate jargon, set measurable goals, and track services.
+                </Card>
+                <Card title="Workshops & Trainings">
+                  Rights literacy for parents, educators, and community groups—virtual or in-person.
+                </Card>
+                <Card title="Policy & Systems Navigation">
+                  Help with complaint processes, accommodations, and dispute resolution pathways.
+                </Card>
+                <Card title="Resource Connections">
+                  Referrals to legal aid, therapy, tutoring, and disability services.
+                </Card>
+                <Card title="School & Nonprofit Partnerships">
+                  Tailored parent engagement programs and advocacy clinics.
+                </Card>
+              </div>
+            </div>
+          </section>
+
+          {/* Support */}
+          <section id="support" className="py-16 md:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Fuel the Mission</h2>
+                  <p className="mt-3 opacity-90">Your gift keeps advocacy free for families facing barriers. Choose a level or become a monthly partner.</p>
+                  <div className="mt-6 grid sm:grid-cols-2 gap-4">
+                    {[{t:"Champion",a:"$100/mo"},{t:"Advocate",a:"$50/mo"},{t:"Supporter",a:"$25/mo"},{t:"Custom",a:"Any Amount"}].map((x,i)=> (
+                      <div key={i} className="rounded-2xl bg-white shadow-sm ring-subtle p-5">
+                        <div className="text-sm opacity-70">{x.t}</div>
+                        <div className="text-2xl font-extrabold mt-1">{x.a}</div>
+                        <a href="#" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-700 text-white px-4 py-2 text-sm font-semibold hover:bg-emerald-800">
+                          Donate <span>→</span>
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-xs opacity-70">Prefer checks or in-kind gifts? See contact details below.</p>
+                </div>
+                <div className="rounded-3xl bg-emerald-700 text-white p-8 shadow-lg">
+                  <h3 className="text-xl font-bold">Sponsor a Workshop</h3>
+                  <p className="mt-2 text-white/90">Businesses, faith communities, and neighbors can underwrite parent trainings for Detroit families.</p>
+                  <a href="#contact" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white text-emerald-800 px-4 py-2 text-sm font-semibold">Become a Sponsor <span>→</span></a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Impact */}
+          <section id="impact" className="py-16 md:py-20 bg-white">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center">Real Impact, Real Families</h2>
+              <div className="mt-8 grid md:grid-cols-3 gap-6">
+                <blockquote className="rounded-2xl p-6 bg-emerald-50 ring-1 ring-emerald-700/10">
+                  <p className="text-sm">“We finally understood our rights. My child’s IEP now has services that actually happen.”</p>
+                  <footer className="mt-3 text-xs opacity-70">— Detroit Parent</footer>
+                </blockquote>
+                <blockquote className="rounded-2xl p-6 bg-amber-50 ring-1 ring-amber-800/10">
+                  <p className="text-sm">“They sat with us in every meeting and made sure my son’s accommodations were honored.”</p>
+                  <footer className="mt-3 text-xs opacity-70">— Wayne County Family</footer>
+                </blockquote>
+                <blockquote className="rounded-2xl p-6 bg-emerald-50 ring-1 ring-emerald-700/10">
+                  <p className="text-sm">“The workshop changed everything for our PTA—parents feel confident now.”</p>
+                  <footer className="mt-3 text-xs opacity-70">— PTA Leader</footer>
+                </blockquote>
+              </div>
+            </div>
+          </section>
+
+          {/* Contact */}
+          <section id="contact" className="py-16 md:py-20 bg-gradient-to-t from-white to-emerald-50/40">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-10">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Get in Touch</h2>
+                  <p className="mt-3 opacity-90">Ready to talk through a school situation, book a workshop, or partner with us? Reach out below.</p>
+                  <div className="mt-6 space-y-3 text-sm">
+                    <div className="flex items-center gap-2">📍 <span>Detroit, Michigan</span></div>
+                    <div className="flex items-center gap-2">📞 <a className="hover:underline" href="tel:+13135550137">(313) 555-0137</a></div>
+                    <div className="flex items-center gap-2">✉️ <a className="hover:underline" href="mailto:info@kelsoadvocacy.org">info@kelsoadvocacy.org</a></div>
+                    <div className="flex items-center gap-3 pt-2">
+                      <a aria-label="Facebook" href="#" className="p-2 rounded-full bg-white ring-subtle hover:shadow">f</a>
+                      <a aria-label="Instagram" href="#" className="p-2 rounded-full bg-white ring-subtle hover:shadow">ig</a>
+                      <a aria-label="LinkedIn" href="#" className="p-2 rounded-full bg-white ring-subtle hover:shadow">in</a>
+                    </div>
+                  </div>
+                </div>
+
+                <form onSubmit={(e)=>{e.preventDefault(); alert('Thanks! We\'ll be in touch within 1–2 business days.');}}
+                  className="rounded-2xl bg-white p-6 shadow-sm ring-subtle" aria-label="Contact form">
+                  <div className="grid grid-cols-1 gap-4">
+                    <label className="text-sm">
+                      <span className="block font-medium">Your Name</span>
+                      <input required type="text" className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600"/>
+                    </label>
+                    <label className="text-sm">
+                      <span className="block font-medium">Email</span>
+                      <input required type="email" className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600"/>
+                    </label>
+                    <label className="text-sm">
+                      <span className="block font-medium">How can we help?</span>
+                      <textarea required rows="5" className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                    </label>
+                    <button className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 text-white px-5 py-3 font-semibold hover:bg-emerald-800">
+                      Send Message <span>→</span>
+                    </button>
+                    <p className="text-xs opacity-60">By submitting, you consent to be contacted about your inquiry.</p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="py-10 border-t border-black/5">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="w-4 h-4">⚖️</span>
+                  <span className="text-sm">© {new Date().getFullYear()} Kelso Advocacy. All rights reserved.</span>
+                </div>
+                <div className="text-xs opacity-70">Tagline: “Ensuring Educational Rights for Students and Parents.”</div>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
